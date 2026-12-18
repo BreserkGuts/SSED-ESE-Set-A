@@ -1,0 +1,25 @@
+﻿Database connection attempt 1/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 2/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 3/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 4/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 5/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 6/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 7/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 8/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 9/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 10/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 11/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 12/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 13/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 14/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database connection attempt 15/15 failed: connect ECONNREFUSED 10.96.8.177:5432
+Database initialization failed Error: connect ECONNREFUSED 10.96.8.177:5432
+    at /app/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async initDb (file:///app/src/server.js:46:7) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '10.96.8.177',
+  port: 5432
+}

@@ -1,0 +1,4 @@
+﻿NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+backend-548b8f4d8d-xmtvf    1/1     Running   0          49s     10.244.0.22   bookstore-control-plane   <none>           <none>
+frontend-6b7664c66-sjjb6    1/1     Running   0          8m16s   10.244.0.14   bookstore-control-plane   <none>           <none>
+postgres-58886669d9-8k4rt   1/1     Running   0          5m54s   10.244.0.18   bookstore-control-plane   <none>           <none>

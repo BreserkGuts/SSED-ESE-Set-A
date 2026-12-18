@@ -1,0 +1,59 @@
+﻿=== Datasource Health ===
+{"details":{"application":"Prometheus","features":{"rulerApiEnabled":false}},"message":"Successfully queried the Prometheus API.","status":"OK"}
+
+=== Dashboard Title & Panels ===
+Title: Online Bookstore Monitoring
+Panel Count: 5
+Panels: [{"id":1,"title":"HTTP Request Rate Over Time","type":"timeseries"},{"id":2,"title":"HTTP Requests Grouped by Status Code","type":"timeseries"},{"id":3,"title":"Backend \u0026 Bookstore CPU Usage","type":"timeseries"},{"id":4,"title":"Backend Pod Availability \u0026 Readiness","type":"stat"},{"id":5,"title":"HTTP 5xx Error Rate (%) â Alert Threshold 5%","type":"timeseries"}]
+
+=== Alert Rules ===
+{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "bookstore-alerts",
+                                    "file":  "Bookstore Alerts",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "firing",
+                                                      "name":  "High HTTP 5xx Error Rate (\u003e5% for 2m)",
+                                                      "query":  "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m])) or vector(0)",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "5xx error rate is {{ $values.A.Value }}% with total request rate {{ $values.B.Value }} req/s.",
+                                                                          "summary":  "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 minutes"
+                                                                      },
+                                                      "activeAt":  "2026-12-18T05:37:30Z",
+                                                      "alerts":  [
+                                                                     "@{labels=; annotations=; state=Alerting; activeAt=2026-12-18T05:37:30Z; value=1e+00}"
+                                                                 ],
+                                                      "totals":  {
+                                                                     "alerting":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "alerting":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "service":  "bookstore-backend",
+                                                                     "severity":  "critical"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T05:37:30Z",
+                                                      "evaluationTime":  0.005541775
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "firing":  1
+                                               },
+                                    "interval":  30,
+                                    "lastEvaluation":  "2026-12-18T05:37:30Z",
+                                    "evaluationTime":  0.005541775
+                                }
+                            ],
+                 "totals":  {
+                                "firing":  1
+                            }
+             }
+}

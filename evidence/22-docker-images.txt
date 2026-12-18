@@ -1,0 +1,10 @@
+﻿IMAGE                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+aviral7/backend:latest              2ee3a412f75c        223MB         52.5MB        
+aviral7/bookstore-backend:1.0.0     981641e15daf        219MB         52.5MB        
+aviral7/bookstore-backend:1.0.1     5ec95f25a38b        219MB         52.5MB        
+aviral7/bookstore-backend:1.0.2     708ce256ee6b        219MB         52.5MB        
+aviral7/bookstore-backend:latest    708ce256ee6b        219MB         52.5MB        
+aviral7/bookstore-frontend:1.0.0    752479f845db       73.8MB           21MB        
+aviral7/bookstore-frontend:1.0.1    d11455248d48       73.8MB           21MB        
+aviral7/bookstore-frontend:latest   d11455248d48       73.8MB           21MB        
+aviral7/frontend:latest             d6324a19975b       93.9MB         26.4MB        

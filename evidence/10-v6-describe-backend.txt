@@ -1,0 +1,93 @@
+﻿Name:             backend-548b8f4d8d-xmtvf
+Namespace:        bookstore
+Priority:         0
+Service Account:  default
+Node:             bookstore-control-plane/172.18.0.2
+Start Time:       Fri, 18 Dec 2026 11:08:44 +0530
+Labels:           app=backend
+                  pod-template-hash=548b8f4d8d
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-18T11:04:06+05:30
+Status:           Running
+IP:               10.244.0.22
+IPs:
+  IP:           10.244.0.22
+Controlled By:  ReplicaSet/backend-548b8f4d8d
+Init Containers:
+  wait-for-postgres:
+    Container ID:  containerd://994c9f66d828e8475e20a32d54dcc98ef7882b24f3e2305635d4874a85345c63
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      until nc -z postgres.bookstore.svc.cluster.local 5432; do echo "Waiting for postgres..."; sleep 2; done
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Fri, 18 Dec 2026 11:08:45 +0530
+      Finished:     Fri, 18 Dec 2026 11:08:45 +0530
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xw2xl (ro)
+Containers:
+  backend:
+    Container ID:   containerd://3ff38fb788001694637d0d15de2d9f079db4c4ca599e32996c5dada25a8c86e9
+    Image:          aviral7/bookstore-backend:1.0.2
+    Image ID:       docker.io/aviral7/bookstore-backend@sha256:708ce256ee6b8a7b2aa3021c49c583940f2e7e2f9bb68a4c300c288108690b3d
+    Port:           3000/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 11:08:45 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:3000/health%3Fprobe=liveness delay=15s timeout=1s period=10s #success=1 #failure=5
+    Readiness:  http-get http://:3000/health delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      PORT:                     <set to the key 'PORT' of config map 'bookstore-config'>                     Optional: false
+      DB_HOST:                  <set to the key 'DB_HOST' of config map 'bookstore-config'>                  Optional: false
+      DB_PORT:                  <set to the key 'DB_PORT' of config map 'bookstore-config'>                  Optional: false
+      POSTGRES_DB:              <set to the key 'POSTGRES_DB' of config map 'bookstore-config'>              Optional: false
+      ENABLE_ERROR_SIMULATION:  <set to the key 'ENABLE_ERROR_SIMULATION' of config map 'bookstore-config'>  Optional: false
+      POSTGRES_USER:            <set to the key 'POSTGRES_USER' in secret 'bookstore-secret'>                Optional: false
+      POSTGRES_PASSWORD:        <set to the key 'POSTGRES_PASSWORD' in secret 'bookstore-secret'>            Optional: false
+      DATABASE_URL:             postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(POSTGRES_DB)
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xw2xl (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-xw2xl:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  50s   default-scheduler  Successfully assigned bookstore/backend-548b8f4d8d-xmtvf to bookstore-control-plane
+  Normal  Pulled     49s   kubelet            spec.initContainers{wait-for-postgres}: Container image "busybox:1.36" already present on machine and can be accessed by the pod
+  Normal  Created    49s   kubelet            spec.initContainers{wait-for-postgres}: Container created
+  Normal  Started    49s   kubelet            spec.initContainers{wait-for-postgres}: Container started
+  Normal  Pulled     49s   kubelet            spec.containers{backend}: Container image "aviral7/bookstore-backend:1.0.2" already present on machine and can be accessed by the pod
+  Normal  Created    49s   kubelet            spec.containers{backend}: Container created
+  Normal  Started    49s   kubelet            spec.containers{backend}: Container started

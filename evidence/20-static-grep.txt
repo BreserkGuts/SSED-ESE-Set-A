@@ -1,0 +1,12 @@
+﻿
+backend\src\server.js:14:  const password = encodeURIComponent(process.env.POSTGRES_PASSWORD || 'change-me');
+backend\src\server.js:18:  return `postgresql://${user}:${password}@${host}:${dbPort}/${dbName}`;
+k8s\02-secret.yaml:9:  POSTGRES_PASSWORD: bookstore-secure-password
+k8s\04-database.yaml:37:            - name: POSTGRES_PASSWORD
+k8s\04-database.yaml:41:                  key: POSTGRES_PASSWORD
+k8s\05-backend.yaml:51:            - name: POSTGRES_PASSWORD
+k8s\05-backend.yaml:55:                  key: POSTGRES_PASSWORD
+k8s\05-backend.yaml:57:              value: 
+postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(POSTGRES_DB)
+
+

@@ -1,0 +1,8 @@
+﻿=== Q1: sum(rate(http_requests_total[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797572272.584,"0.6930345704003599"]}]}}
+
+=== Q2: sum by (status_code) (http_requests_total) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"status_code":"200"},"value":[1797572272.603,"72"]},{"metric":{"status_code":"500"},"value":[1797572272.603,"86"]}]}}
+
+=== Q3: sum(rate(container_cpu_usage_seconds_total{namespace="bookstore", container!="", container!="POD"}[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797572272.624,"0.022681203530310987"]}]}}

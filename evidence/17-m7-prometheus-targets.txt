@@ -1,0 +1,27 @@
+﻿{
+    "discoveredLabels":  {
+                             "__address__":  "backend.bookstore.svc.cluster.local:3000",
+                             "__metrics_path__":  "/metrics",
+                             "__scheme__":  "http",
+                             "__scrape_interval__":  "15s",
+                             "__scrape_timeout__":  "10s",
+                             "job":  "bookstore-backend",
+                             "namespace":  "bookstore",
+                             "service":  "backend"
+                         },
+    "labels":  {
+                   "instance":  "backend.bookstore.svc.cluster.local:3000",
+                   "job":  "bookstore-backend",
+                   "namespace":  "bookstore",
+                   "service":  "backend"
+               },
+    "scrapePool":  "bookstore-backend",
+    "scrapeUrl":  "http://backend.bookstore.svc.cluster.local:3000/metrics",
+    "globalUrl":  "http://backend.bookstore.svc.cluster.local:3000/metrics",
+    "lastError":  "",
+    "lastScrape":  "2026-12-18T05:37:49.439874742Z",
+    "lastScrapeDuration":  0.004437354,
+    "health":  "up",
+    "scrapeInterval":  "15s",
+    "scrapeTimeout":  "10s"
+}

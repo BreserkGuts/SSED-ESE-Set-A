@@ -1,0 +1,56 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:122
++ ... } catch {}; docker build --progress=plain -t aviral7/bookstore-backen ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 283B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 77B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 
+0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.52kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] COPY package*.json ./
+#7 CACHED
+
+#8 [4/6] RUN npm ci --omit=dev && npm cache clean --force
+#8 CACHED
+
+#9 [5/6] COPY src ./src
+#9 DONE 0.0s
+
+#10 [6/6] RUN chown -R node:node /app
+#10 DONE 2.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.4s done
+#11 exporting manifest sha256:c2866b7ef2af6665f032d46668546f9a74abe97aa85acfa0ac534138d68a280f 0.0s done
+#11 exporting config sha256:c9fc09033945d7783c7c85226ccace57f607c336c66c4442131f69ddfcb95cfb 0.0s done
+#11 exporting attestation manifest sha256:b4cb9aa868351d4322307a53eff0e56687b8ee5b508735edbf7f97e141e5018f 0.0s done
+#11 exporting manifest list sha256:708ce256ee6b8a7b2aa3021c49c583940f2e7e2f9bb68a4c300c288108690b3d 0.0s done
+#11 naming to docker.io/aviral7/bookstore-backend:1.0.2 done
+#11 unpacking to docker.io/aviral7/bookstore-backend:1.0.2
+#11 unpacking to docker.io/aviral7/bookstore-backend:1.0.2 0.4s done
+#11 naming to docker.io/aviral7/bookstore-backend:latest done
+#11 unpacking to docker.io/aviral7/bookstore-backend:latest done
+#11 DONE 1.0s

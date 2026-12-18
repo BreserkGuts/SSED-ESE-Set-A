@@ -1,0 +1,8 @@
+﻿NAME                 STATUS   AGE
+bookstore            Active   62m
+default              Active   63m
+kube-node-lease      Active   63m
+kube-public          Active   63m
+kube-system          Active   63m
+local-path-storage   Active   62m
+monitoring           Active   62m

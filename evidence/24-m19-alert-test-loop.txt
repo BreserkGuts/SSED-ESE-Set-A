@@ -1,0 +1,9 @@
+﻿# Controlled 5xx Alert Test Loop
+# Command: 1..85 -> GET http://localhost:30080/api/simulate-error every 2s
+2026-12-18T11:04:45.9125649+05:30 initial_state=inactive
+2026-12-18T11:05:16.1797426+05:30 req=15 state=inactive
+2026-12-18T11:05:46.3382838+05:30 req=30 state=pending
+2026-12-18T11:06:16.5008472+05:30 req=45 state=pending
+2026-12-18T11:06:46.6515677+05:30 req=60 state=pending
+2026-12-18T11:07:16.8287869+05:30 req=75 state=pending
+2026-12-18T11:07:38.9475509+05:30 final_state=firing

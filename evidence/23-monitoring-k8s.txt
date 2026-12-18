@@ -1,0 +1,9 @@
+﻿NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-98697b8bd-bnhc9               1/1     Running   0          58m
+pod/kube-state-metrics-6f4f96f7d5-kwpj4   1/1     Running   0          58m
+pod/prometheus-65986c8b76-xkzzw           1/1     Running   0          58m
+
+NAME                         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.96.77.239   <none>        3000:30300/TCP   58m
+service/kube-state-metrics   ClusterIP   10.96.98.197   <none>        8080/TCP         58m
+service/prometheus           NodePort    10.96.10.177   <none>        9090:30090/TCP   58m
