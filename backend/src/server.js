@@ -25,6 +25,9 @@ function buildConnectionString() {
 }
 
 const pool = new pg.Pool({ connectionString: buildConnectionString() });
+pool.on('error', (err) => {
+  console.error('PostgreSQL idle client error:', err.message);
+});
 app.use(cors());
 app.use(express.json());
 
