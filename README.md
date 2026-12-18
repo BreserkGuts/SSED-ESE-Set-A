@@ -1,6 +1,8 @@
 Name: Aviral | Roll No: 202401100300080 | KIET Group of Institutions | B.Tech CSE (AI), 3rd Year | SSED (AI316B) | ESE Set A  
 Date: 2026-12-18
 
+> **Full Compiled Report (with all deliverables, evidence & screenshots):** [REPORT.pdf](./REPORT.pdf) | **Audit Score:** [COMPLIANCE_REPORT.md](./COMPLIANCE_REPORT.md)
+
 # Online Bookstore — Kubernetes Deployment & Monitoring
 
 ## Architecture Overview
