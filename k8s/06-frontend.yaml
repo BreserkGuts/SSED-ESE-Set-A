@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: aviral7/bookstore-frontend:1.0.0
-          imagePullPolicy: Always
+          image: aviral7/bookstore-frontend:1.0.1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
               name: http

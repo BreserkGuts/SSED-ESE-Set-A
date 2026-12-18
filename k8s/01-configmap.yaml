@@ -8,3 +8,4 @@ data:
   DB_PORT: "5432"
   POSTGRES_DB: bookstore
   PORT: "3000"
+  ENABLE_ERROR_SIMULATION: "false"
