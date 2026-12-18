@@ -10,12 +10,18 @@ function buildConnectionString() {
   if (process.env.DATABASE_URL) {
     return process.env.DATABASE_URL;
   }
-  const user = encodeURIComponent(process.env.POSTGRES_USER || 'bookstore');
-  const password = encodeURIComponent(process.env.POSTGRES_PASSWORD || 'change-me');
-  const host = process.env.DB_HOST || 'db';
+  const user = process.env.POSTGRES_USER;
+  const password = process.env.POSTGRES_PASSWORD;
+  const host = process.env.DB_HOST;
   const dbPort = process.env.DB_PORT || '5432';
-  const dbName = process.env.POSTGRES_DB || process.env.DB_NAME || 'bookstore';
-  return `postgresql://${user}:${password}@${host}:${dbPort}/${dbName}`;
+  const dbName = process.env.POSTGRES_DB || process.env.DB_NAME;
+
+  if (!user || !password || !host || !dbName) {
+    throw new Error(
+      'Missing PostgreSQL configuration: provide DATABASE_URL or POSTGRES_USER, POSTGRES_PASSWORD, DB_HOST, and POSTGRES_DB'
+    );
+  }
+  return `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${dbPort}/${dbName}`;
 }
 
 const pool = new pg.Pool({ connectionString: buildConnectionString() });
@@ -31,16 +37,17 @@ const httpRequests = new client.Counter({
 
 app.use((req, res, next) => {
   res.on('finish', () => {
+    const route = req.route?.path || (res.statusCode === 404 ? 'unmatched' : req.path);
     httpRequests.inc({
       method: req.method,
-      route: req.route?.path || req.path,
+      route,
       status_code: String(res.statusCode)
     });
   });
   next();
 });
 
-async function initDb(retries = 15, delayMs = 2000) {
+async function initDb(retries = 30, delayMs = 2000) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       await pool.query(`CREATE TABLE IF NOT EXISTS books (
@@ -73,7 +80,10 @@ async function initDb(retries = 15, delayMs = 2000) {
   }
 }
 
-app.get('/health', async (_req, res) => {
+app.get('/health', async (req, res) => {
+  if (req.query.probe === 'liveness') {
+    return res.json({ status: 'ok', probe: 'liveness' });
+  }
   try {
     await pool.query('SELECT 1');
     res.json({ status: 'ok', database: 'connected' });
@@ -134,8 +144,11 @@ app.post('/api/orders', async (req, res, next) => {
   }
 });
 
-// Controlled error endpoint for alert rule verification
+// Controlled error endpoint gated behind ENABLE_ERROR_SIMULATION=true for Q2 alert verification
 app.get('/api/simulate-error', (_req, res) => {
+  if (process.env.ENABLE_ERROR_SIMULATION !== 'true') {
+    return res.status(404).json({ error: 'Not found' });
+  }
   res.status(500).json({ error: 'Simulated internal server error for alerting test' });
 });
 
